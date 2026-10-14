@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f54b4b" />
+    <meta name="description" content="Curso Intensivo de Libras da Librando: aprenda sinais básicos, pratique conversas e se comunique com mais inclusão." />
+    <meta property="og:title" content="Curso Intensivo de Libras | Librando" />
+    <meta property="og:description" content="Aprenda Libras de forma prática e comece a se comunicar melhor." />
+    <meta property="og:type" content="website" />
+    <title>Curso Intensivo de Libras | Librando</title>
+    <style>
+      :root {
+        --coral: #f54b4b;
+        --coral-dark: #d83946;
+        --coral-soft: #fff1ef;
+        --ink: #11263f;
+        --ink-soft: #52647a;
+        --cream: #fffaf6;
+        --white: #ffffff;
+        --line: rgba(17, 38, 63, .12);
+        --shadow: 0 22px 70px rgba(17, 38, 63, .13);
+        --radius-lg: 32px;
+        --radius-md: 20px;
+        --ease: cubic-bezier(.2, .8, .2, 1);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img, video { display: block; max-width: 100%; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      :focus-visible { outline: 3px solid #ffb36c; outline-offset: 4px; }
+      .skip-link {
+        position: fixed; left: 16px; top: 16px; z-index: 100;
+        transform: translateY(-180%); background: var(--ink); color: #fff;
+        padding: 10px 14px; border-radius: 10px; font-weight: 800;
+      }
+      .skip-link:focus { transform: translateY(0); }
+
+      .progress {
+        position: fixed; z-index: 60; inset: 0 0 auto; height: 4px; background: transparent;
+      }
+      .progress span { display: block; width: 0; height: 100%; background: #ffc36d; transition: width .12s linear; }
+
+      .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+      .topbar {
+        position: absolute; z-index: 20; inset: 0 0 auto;
+        padding: 24px 0;
+      }
+      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 900; letter-spacing: -.03em; }
+      .brand-mark { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
+      .brand-mark svg { width: 27px; height: 27px; }
+      .brand-name { font-size: 1rem; }
+      .nav { display: flex; align-items: center; gap: 26px; color: rgba(255,255,255,.78); font-size: .88rem; font-weight: 700; }
+      .nav a { transition: color .2s ease; }
+      .nav a:hover { color: #fff; }
+      .nav-cta { padding: 11px 17px; border-radius: 999px; background: #fff; color: var(--coral-dark); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+
+      .hero {
+        position: relative; min-height: min(820px, 100svh); overflow: hidden; isolation: isolate;
+        background: radial-gradient(circle at 78% 14%, rgba(255, 198, 117, .34), transparent 26%), linear-gradient(135deg, #f94345 0%, #f34f63 45%, #9b4e86 120%);
+        color: #fff;
+      }
+      .hero::before { content: ""; position: absolute; z-index: -1; width: 560px; height: 560px; right: -210px; bottom: -250px; border-radius: 50%; background: rgba(255,255,255,.08); filter: blur(2px); }
+      .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(245,75,75,.97) 0%, rgba(245,75,75,.74) 41%, rgba(17,38,63,.18) 100%); pointer-events: none; }
+      .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .34; filter: saturate(.8) contrast(1.03); mix-blend-mode: screen; }
+      .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .72fr); gap: 74px; align-items: center; min-height: min(820px, 100svh); padding: 130px 0 92px; }
+      .hero-copy { max-width: 650px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 900; }
+      .eyebrow::before { content: ""; width: 28px; height: 2px; background: #ffc36d; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 760px; margin: 18px 0 22px; font-size: clamp(3.2rem, 7.2vw, 6.5rem); line-height: .94; letter-spacing: -.075em; font-weight: 950; }
+      .hero-lede { max-width: 560px; margin-bottom: 30px; color: rgba(255,255,255,.86); font-size: clamp(1.05rem, 1.8vw, 1.25rem); }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 900; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s ease; }
+      .button:hover { transform: translateY(-3px); }
+      .button-primary { background: #fff; color: var(--coral-dark); box-shadow: 0 16px 35px rgba(116, 20, 42, .24); }
+      .button-primary:hover { box-shadow: 0 22px 45px rgba(116, 20, 42, .32); }
+      .button-ghost { color: #fff; border: 1px solid rgba(255,255,255,.42); background: rgba(255,255,255,.09); }
+      .button-ghost:hover { background: rgba(255,255,255,.16); }
+      .trust-row { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 34px; color: rgba(255,255,255,.78); font-size: .84rem; }
+      .trust-item { display: inline-flex; align-items: center; gap: 8px; }
+      .trust-item strong { color: #fff; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffc36d; box-shadow: 0 0 0 5px rgba(255,195,109,.17); }
+
+      .offer-card { position: relative; padding: 34px; border-radius: var(--radius-lg); background: rgba(255,255,255,.93); color: var(--ink); box-shadow: 0 28px 100px rgba(77, 23, 60, .25); transform: rotate(2deg); }
+      .offer-card::before { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(17,38,63,.1); border-radius: 24px; pointer-events: none; }
+      .offer-card > * { position: relative; z-index: 1; }
+      .offer-label { display: inline-block; padding: 7px 11px; border-radius: 999px; background: var(--coral-soft); color: var(--coral-dark); font-size: .75rem; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
+      .offer-card h2 { margin: 24px 0 8px; font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: .98; letter-spacing: -.065em; }
+      .offer-card p { color: var(--ink-soft); margin-bottom: 24px; }
+      .old-price { color: #788494; font-size: .94rem; }
+      .old-price s { text-decoration-thickness: 2px; }
+      .price-line { display: flex; align-items: flex-end; gap: 8px; margin: 5px 0 20px; }
+      .currency { align-self: flex-start; margin-top: 8px; font-size: 1.2rem; font-weight: 950; }
+      .price { font-size: clamp(3.7rem, 7vw, 5.7rem); font-weight: 950; line-height: .85; letter-spacing: -.09em; color: var(--coral-dark); }
+      .cents { align-self: flex-start; margin-top: 5px; font-size: 1.4rem; font-weight: 950; color: var(--coral-dark); }
+      .offer-card .button { width: 100%; background: var(--ink); color: #fff; box-shadow: 0 14px 26px rgba(17,38,63,.2); }
+      .offer-card .button:hover { background: #1b3b60; }
+      .secure-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 16px 0 0; color: #718095; font-size: .76rem; text-align: center; }
+
+      .section { padding: 116px 0; content-visibility: auto; contain-intrinsic-size: 760px; }
+      .section-white { background: #fff; }
+      .section-dark { color: #fff; background: var(--ink); }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 44px; }
+      .section-head > div:first-child { max-width: 720px; }
+      .kicker { margin-bottom: 13px; color: var(--coral-dark); font-size: .76rem; font-weight: 950; letter-spacing: .16em; text-transform: uppercase; }
+      .section-dark .kicker { color: #ffc36d; }
+      h2.section-title { margin-bottom: 0; font-size: clamp(2.35rem, 5vw, 4.7rem); line-height: .98; letter-spacing: -.075em; }
+      .section-intro { max-width: 520px; margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+      .section-dark .section-intro { color: rgba(255,255,255,.67); }
+
+      .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .benefit { min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s ease; }
+      .benefit:hover { transform: translateY(-7px); border-color: rgba(245,75,75,.28); box-shadow: var(--shadow); }
+      .benefit-icon { display: grid; place-items: center; width: 47px; height: 47px; margin-bottom: 33px; border-radius: 15px; color: var(--coral-dark); background: var(--coral-soft); }
+      .benefit-icon svg { width: 24px; height: 24px; }
+      .benefit h3 { margin-bottom: 9px; font-size: 1.17rem; letter-spacing: -.035em; }
+      .benefit p { margin-bottom: 0; color: var(--ink-soft); font-size: .93rem; }
+
+      .story-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 82px; align-items: center; }
+      .story-visual { position: relative; min-height: 460px; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(145deg, #e64f65, #8f4d85); box-shadow: var(--shadow); }
+      .story-visual::before { content: ""; position: absolute; width: 280px; height: 280px; top: -88px; right: -60px; border-radius: 50%; background: rgba(255,195,109,.66); filter: blur(1px); }
+      .story-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(17,38,63,.85) 100%); }
+      .hand-illustration { position: absolute; inset: 50px 50px auto; display: grid; place-items: center; height: 280px; color: #fff; opacity: .9; }
+      .hand-illustration svg { width: min(66%, 245px); height: auto; filter: drop-shadow(0 16px 18px rgba(17,38,63,.18)); }
+      .story-caption { position: absolute; z-index: 1; left: 30px; right: 30px; bottom: 28px; color: #fff; }
+      .story-caption strong { display: block; margin-bottom: 5px; font-size: 1.15rem; }
+      .story-caption span { color: rgba(255,255,255,.78); font-size: .9rem; }
+      .story-copy h2 { margin-bottom: 20px; font-size: clamp(2.3rem, 4.8vw, 4.5rem); line-height: .98; letter-spacing: -.075em; }
+      .story-copy p { color: var(--ink-soft); }
+      .story-copy p + p { margin-top: 16px; }
+      .check-list { display: grid; gap: 14px; margin: 27px 0 0; padding: 0; list-style: none; }
+      .check-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font-weight: 750; }
+      .check { flex: 0 0 auto; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; color: #fff; background: var(--coral); font-size: .76rem; font-weight: 950; }
+
+      .professor-section { background: #fff; }
+      .professor-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 82px; align-items: center; }
+      .professor-copy h2 { max-width: 560px; margin-bottom: 20px; font-size: clamp(2.3rem, 4.8vw, 4.5rem); line-height: .98; letter-spacing: -.075em; }
+      .professor-copy p { max-width: 540px; color: var(--ink-soft); }
+      .professor-photos { position: relative; min-height: 500px; }
+      .professor-photo { position: absolute; overflow: hidden; margin: 0; border: 10px solid #fff; border-radius: 28px; background: #f6d5cd; box-shadow: var(--shadow); }
+      .professor-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+      .professor-photo figcaption { position: absolute; right: 15px; bottom: 15px; left: 15px; padding: 10px 12px; border-radius: 13px; color: #fff; background: rgba(17,38,63,.74); backdrop-filter: blur(8px); font-size: .77rem; font-weight: 800; }
+      .professor-photo-main { z-index: 2; top: 22px; right: 17%; width: 55%; height: 440px; transform: rotate(2deg); }
+      .professor-photo-main img { object-position: 54% top; }
+      .professor-photo-secondary { z-index: 1; bottom: 16px; left: 4%; width: 45%; height: 310px; transform: rotate(-6deg); }
+      .professor-photo-secondary img { object-position: 51% top; }
+
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: steps; }
+      .step { position: relative; min-height: 250px; padding: 25px; border-radius: var(--radius-md); background: #1d3858; border: 1px solid rgba(255,255,255,.1); }
+      .step::before { counter-increment: steps; content: "0" counter(steps); display: block; margin-bottom: 54px; color: #ffc36d; font-size: .85rem; font-weight: 950; letter-spacing: .13em; }
+      .step:not(:last-child)::after { content: "→"; position: absolute; top: 19px; right: 20px; color: rgba(255,255,255,.35); font-size: 1.25rem; }
+      .step h3 { margin-bottom: 9px; color: #fff; font-size: 1.18rem; }
+      .step p { margin: 0; color: rgba(255,255,255,.65); font-size: .93rem; }
+
+      .support-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: stretch; }
+      .support-card { padding: 34px; border-radius: var(--radius-lg); background: var(--coral-soft); }
+      .support-card h2 { margin-bottom: 12px; font-size: clamp(2rem, 4vw, 3.7rem); line-height: .98; letter-spacing: -.07em; }
+      .support-card p { color: var(--ink-soft); }
+      .contact-list { display: grid; gap: 12px; margin-top: 28px; }
+      .contact { display: flex; align-items: center; gap: 12px; font-weight: 850; }
+      .contact-bubble { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--coral); }
+      .contact-bubble svg { width: 20px; height: 20px; }
+      .social-card { display: flex; flex-direction: column; justify-content: space-between; padding: 34px; border-radius: var(--radius-lg); background: var(--ink); color: #fff; }
+      .social-card .kicker { color: #ffc36d; }
+      .social-card h3 { max-width: 300px; margin: 0 0 20px; font-size: clamp(1.8rem, 3.7vw, 3rem); line-height: 1; letter-spacing: -.06em; }
+      .social-card p { margin: 0 0 26px; color: rgba(255,255,255,.64); }
+      .social-handle { display: inline-flex; align-items: center; gap: 10px; width: fit-content; color: #fff; font-weight: 950; }
+      .social-handle span { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; color: #ffc36d; }
+
+      .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+      .faq-grid h2 { margin-bottom: 18px; font-size: clamp(2.35rem, 5vw, 4.5rem); line-height: .96; letter-spacing: -.075em; }
+      .faq-grid > div > p { color: var(--ink-soft); }
+      .faq-list { display: grid; gap: 10px; }
+      details { border-bottom: 1px solid var(--line); }
+      summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; cursor: pointer; list-style: none; font-size: 1.06rem; font-weight: 850; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; color: var(--coral-dark); font-size: 1.5rem; font-weight: 400; transition: transform .2s ease; }
+      details[open] summary::after { transform: rotate(45deg); }
+      details p { max-width: 650px; margin: -6px 0 20px; color: var(--ink-soft); }
+
+      .final-cta { position: relative; overflow: hidden; padding: 96px 0; color: #fff; background: linear-gradient(120deg, #f34b55, #a35082); }
+      .final-cta::before, .final-cta::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); pointer-events: none; }
+      .final-cta::before { width: 390px; height: 390px; right: -140px; top: -100px; }
+      .final-cta::after { width: 210px; height: 210px; left: -90px; bottom: -80px; }
+      .final-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+      .final-inner h2 { max-width: 690px; margin: 0; font-size: clamp(2.3rem, 5vw, 5rem); line-height: .95; letter-spacing: -.075em; }
+      .final-inner .button { flex: 0 0 auto; }
+
+      footer { padding: 36px 0 44px; color: rgba(255,255,255,.62); background: #0b1a2d; font-size: .83rem; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+      footer .brand { color: #fff; }
+      .footer-copy { max-width: 520px; margin: 0; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+      .footer-links a:hover { color: #fff; }
+      .credit { margin-top: 22px; color: rgba(255,255,255,.38); font-size: .72rem; }
+
+      [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+      [data-reveal].is-visible { opacity: 1; transform: none; }
+      .delay-1 { transition-delay: .08s; } .delay-2 { transition-delay: .16s; } .delay-3 { transition-delay: .24s; }
+
+      @media (max-width: 980px) {
+        .hero-grid { grid-template-columns: 1fr .8fr; gap: 35px; }
+        .benefit-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+        .story-grid, .professor-grid, .faq-grid { gap: 44px; }
+        .story-visual { min-height: 380px; }
+      }
+
+      @media (max-width: 760px) {
+        .shell { width: min(100% - 32px, 560px); }
+        .topbar { padding: 16px 0; }
+        .nav a:not(.nav-cta) { display: none; }
+        .nav { gap: 0; }
+        .nav-cta { padding: 10px 14px; font-size: .8rem; }
+        .hero { min-height: auto; }
+        .hero::after { background: linear-gradient(180deg, rgba(245,75,75,.94) 0%, rgba(164,75,123,.94) 100%); }
+        .hero-grid { display: block; min-height: auto; padding: 126px 0 62px; }
+        .hero-copy { max-width: none; }
+        h1 { font-size: clamp(3rem, 16vw, 5rem); }
+        .hero-lede { font-size: 1rem; }
+        .trust-row { gap: 13px 19px; }
+        .offer-card { margin: 54px 7px 0; padding: 27px; transform: none; }
+        .section { padding: 78px 0; }
+        .section-head { display: block; margin-bottom: 30px; }
+        .section-intro { margin-top: 18px; }
+        .benefit-grid, .steps, .story-grid, .professor-grid, .support-grid, .faq-grid { grid-template-columns: 1fr; }
+        .benefit { min-height: auto; }
+        .benefit-icon { margin-bottom: 21px; }
+        .story-visual { min-height: 340px; }
+        .professor-photos { min-height: 410px; margin-top: 8px; }
+        .professor-photo-main { top: 4px; right: 3%; width: 62%; height: 355px; }
+        .professor-photo-secondary { bottom: 2px; left: 2%; width: 51%; height: 245px; }
+        .story-copy h2, .faq-grid h2 { font-size: clamp(2.45rem, 13vw, 4rem); }
+        .step { min-height: 0; }
+        .step::before { margin-bottom: 27px; }
+        .step:not(:last-child)::after { content: "↓"; top: auto; bottom: 18px; right: 22px; }
+        .faq-grid { gap: 35px; }
+        .final-cta { padding: 72px 0; }
+        .final-inner, .footer-inner { display: block; }
+        .final-inner .button { margin-top: 27px; }
+        .footer-links { margin-top: 22px; }
+      }
+
+      @media (max-width: 760px), (prefers-reduced-motion: reduce) {
+        .hero-video { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        [data-reveal] { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#inicio" aria-label="Librando, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 29c-1.6-3.8-8.8-5.1-10.5-10.8-.8-2.8.7-5.1 2.7-4.8 1.4.2 2.2 1.4 2.8 2.8V7.7c0-1 .7-1.8 1.6-1.8s1.5.7 1.5 1.7v5.3-8.2c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v8.2V6c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v7.4V8.2c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v9.4c0 4.5-2.7 8.3-7.1 11.4Z" fill="currentColor"/><path d="M16.1 21.9c-2.1-3.1-5.3-2.2-5.7-.1-.3 1.8 1.4 3.7 5.7 5.1 4.3-1.4 6-3.3 5.7-5.1-.4-2.1-3.6-3-5.7.1Z" fill="#f54b4b"/></svg>
+          </span>
+          <span class="brand-name">LIBRANDO</span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#sobre">Sobre o curso</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a class="nav-cta" href="https://ev.braip.com/checkout/plaeeyqx/cher4078" target="_blank" rel="noopener">Quero me inscrever</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <video id="heroVideo" class="hero-video" muted autoplay loop playsinline preload="none" poster="https://cdn.pixabay.com/video/2020/12/04/58301-488224759_tiny.jpg" aria-hidden="true"></video>
+        <div class="shell hero-grid">
+          <div class="hero-copy" data-reveal>
+            <div class="eyebrow">Curso intensivo de férias</div>
+            <h1 id="hero-title">Aprenda Libras para se comunicar de verdade.</h1>
+            <p class="hero-lede">Um método simples, prático e acolhedor para você aprender sinais básicos e começar conversas com pessoas surdas.</p>
+            <div class="actions">
+              <a class="button button-primary" href="https://ev.braip.com/checkout/plaeeyqx/cher4078" target="_blank" rel="noopener">Garantir minha vaga <span aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="#sobre">Conhecer o curso <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="trust-row" aria-label="Diferenciais">
+              <span class="trust-item"><span class="dot"></span><strong>Mais de 5 anos</strong> ensinando Libras</span>
+              <span class="trust-item"><span class="dot"></span>Aulas práticas</span>
+            </div>
+          </div>
+
+          <aside class="offer-card" data-reveal="" aria-label="Oferta do curso">
+            <span class="offer-label">Inscrição promocional</span>
+            <h2>Comece agora a sua jornada.</h2>
+            <p>Tenha acesso às aulas e ao suporte da Librando para dar os primeiros passos com segurança.</p>
+            <div class="old-price">De <s>R$ 97,00</s></div>
+            <div class="price-line"><span class="currency">R$</span><span class="price">67</span><span class="cents">,00</span></div>
+            <a class="button" href="https://ev.braip.com/checkout/plaeeyqx/cher4078" target="_blank" rel="noopener">Fazer minha inscrição <span aria-hidden="true">→</span></a>
+            <div class="secure-note"><span aria-hidden="true">▣</span> Pagamento processado pela Braip</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-white" id="sobre" aria-labelledby="beneficios-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <div><div class="kicker">Por que aprender Libras?</div><h2 class="section-title" id="beneficios-title">Mais inclusão começa com uma conversa.</h2></div>
+            <p class="section-intro">O curso foi pensado para quem quer sair da teoria e começar a se comunicar com mais autonomia no dia a dia.</p>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit" data-reveal><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h13c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5H12l-4.2 4v-4H5.5C4.7 16 4 15.3 4 14.5v-9Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><h3>Conversas básicas</h3><p>Aprenda sinais que ajudam você a iniciar diálogos e atender melhor pessoas surdas.</p></article>
+            <article class="benefit delay-1" data-reveal><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V5M7 9l5-5 5 5M6 20h12"/></svg></div><h3>Prática desde o início</h3><p>O conteúdo é construído para você praticar os sinais desde as primeiras aulas.</p></article>
+            <article class="benefit delay-2" data-reveal><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V6.8c2.7-1.4 5.3-1.4 8 0v12.7c-2.7-1.4-5.3-1.4-8 0ZM20 19.5V6.8c-2.7-1.4-5.3-1.4-8 0v12.7c2.7-1.4 5.3-1.4 8 0Z"/></svg></div><h3>Método simples</h3><p>Uma introdução tranquila à língua e à cultura surda, respeitando a sua jornada.</p></article>
+            <article class="benefit delay-3" data-reveal><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.2a8.1 8.1 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/><path d="m8.8 12 2.1 2.1 4.7-5"/></svg></div><h3>Suporte após a compra</h3><p>Após a confirmação, você recebe as orientações e entra no grupo da Librando.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="story-title">
+        <div class="shell story-grid">
+          <div class="story-visual" data-reveal>
+            <div class="hand-illustration" aria-hidden="true"><svg viewBox="0 0 300 300" fill="none"><path d="M150 265c-14-37-82-47-98-112-8-32 8-59 32-55 17 3 27 17 34 35V87c0-13 9-23 21-23s20 9 20 22V47c0-13 9-23 21-23s21 10 21 23v39-24c0-13 9-23 21-23s21 10 21 23v42-28c0-13 9-23 21-23s21 10 21 23v91c0 57-34 104-114 142Z" fill="rgba(255,255,255,.95)"/><path d="M151 178c-26-39-66-28-71-2-4 23 18 46 71 64 53-18 75-41 71-64-5-26-45-37-71 2Z" fill="#f54b4b"/></svg></div>
+            <div class="story-caption"><strong>Aprender também é acolher.</strong><span>A Librando busca aproximar pessoas por meio da comunicação.</span></div>
+          </div>
+          <div class="story-copy" data-reveal>
+            <div class="kicker">Sobre a Librando</div>
+            <h2 id="story-title">Uma forma mais humana de aprender.</h2>
+            <p>A Librando é um projeto que busca mudar a maneira de conectar as pessoas. No curso intensivo, você aprende sinais básicos para ter conversas com pessoas surdas, especialmente ao atendê-las no ambiente de trabalho.</p>
+            <p>O compromisso é ensinar Libras e apresentar a cultura surda de uma maneira tranquila, com aulas práticas e espaço para praticar conversas e diálogos.</p>
+            <ul class="check-list"><li><span class="check">✓</span><span>Conteúdo direto para quem está começando</span></li><li><span class="check">✓</span><span>Prática de sinais, conversas e diálogos</span></li><li><span class="check">✓</span><span>Orientação para continuar depois da compra</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section professor-section" aria-labelledby="professor-title">
+        <div class="shell professor-grid">
+          <div class="professor-copy" data-reveal>
+            <div class="kicker">Quem vai ensinar você</div>
+            <h2 id="professor-title">Aprenda com quem vive Libras na prática.</h2>
+            <p>Lucas Morato é professor, intérprete e empreendedor da Librando. Nas aulas, ele conduz os primeiros passos com uma abordagem simples, prática e próxima.</p>
+            <ul class="check-list"><li><span class="check">✓</span><span>Explicações claras para quem está começando</span></li><li><span class="check">✓</span><span>Prática visual com sinais e diálogos</span></li><li><span class="check">✓</span><span>Uma aprendizagem mais humana e acolhedora</span></li></ul>
+          </div>
+          <div class="professor-photos" data-reveal aria-label="Fotos do professor Lucas Morato">
+            <figure class="professor-photo professor-photo-main"><img src="assets/professor-lucas-sinalizando.webp" alt="Professor Lucas Morato fazendo um sinal em Libras" loading="lazy" decoding="async"><figcaption>Professor Lucas Morato</figcaption></figure>
+            <figure class="professor-photo professor-photo-secondary"><img src="assets/professor-lucas-libras.webp" alt="Professor Lucas Morato apresentando sinais em Libras" loading="lazy" decoding="async"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="como-funciona" aria-labelledby="steps-title">
+        <div class="shell">
+          <div class="section-head" data-reveal><div><div class="kicker">Sem complicação</div><h2 class="section-title" id="steps-title">Você se inscreve. A Librando acompanha.</h2></div><p class="section-intro">Tudo acontece de forma simples para você começar a estudar sem perder tempo.</p></div>
+          <div class="steps">
+            <article class="step" data-reveal><h3>Faça sua inscrição</h3><p>Clique no botão e conclua a compra pela página segura da Braip.</p></article>
+            <article class="step delay-1" data-reveal><h3>Confirme seu e-mail</h3><p>Depois da compra, você recebe a confirmação no e-mail cadastrado.</p></article>
+            <article class="step delay-2" data-reveal><h3>Entre no grupo</h3><p>Você recebe as orientações para entrar no grupo da Librando no WhatsApp.</p></article>
+            <article class="step delay-3" data-reveal><h3>Comece as aulas</h3><p>Acesse os links das aulas e coloque Libras em prática desde o primeiro conteúdo.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white" aria-labelledby="support-title">
+        <div class="shell support-grid">
+          <div class="support-card" data-reveal><div class="kicker">Fale com a gente</div><h2 id="support-title">Ficou com alguma dúvida?</h2><p>Entre em contato com a equipe da Librando. Estamos aqui para ajudar você antes e depois da inscrição.</p><div class="contact-list"><a class="contact" href="https://wa.me/5537998275062" target="_blank" rel="noopener"><span class="contact-bubble" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M8.6 8.6c.3-.4.6-.4.9-.1l.8.9c.2.2.2.5 0 .8l-.4.5c.7 1.3 1.6 2.2 2.9 2.9l.5-.4c.3-.2.6-.2.8 0l.9.8c.3.3.3.6-.1.9-.5.5-1.1.7-1.8.5-1.8-.5-3.5-1.6-4.8-2.9-1.4-1.4-2.4-3-2.9-4.8-.2-.7 0-1.3.5-1.8Z"/></svg></span><span>(37) 99827-5062</span></a><a class="contact" href="mailto:lucasviegasmorato@icloud.com"><span class="contact-bubble" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>lucasviegasmorato@icloud.com</span></a></div></div>
+          <aside class="social-card" data-reveal><div><div class="kicker">Conteúdo toda semana</div><h3>Continue aprendendo com a Librando.</h3><p>Dicas e conteúdos de Libras para você acompanhar depois do curso.</p></div><a class="social-handle" href="https://instagram.com/librandoapp" target="_blank" rel="noopener"><span aria-hidden="true">◎</span>@Librandoapp <b aria-hidden="true">↗</b></a></aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="shell faq-grid">
+          <div data-reveal><div class="kicker">Dúvidas frequentes</div><h2 id="faq-title">Antes de começar.</h2><p>Se ainda ficou alguma pergunta, fale com a equipe pelo WhatsApp.</p><a class="button button-primary" href="https://wa.me/5537998275062" target="_blank" rel="noopener">Falar com a Librando <span aria-hidden="true">↗</span></a></div>
+          <div class="faq-list" data-reveal>
+            <details open><summary>Para quem é o curso?</summary><p>Para pessoas que querem começar a aprender Libras de forma simples e prática, inclusive para se comunicar melhor no ambiente de trabalho.</p></details>
+            <details><summary>O curso é só teoria?</summary><p>Não. A proposta é prática desde o primeiro conteúdo, com sinais básicos, conversas e diálogos em Libras.</p></details>
+            <details><summary>Como recebo o acesso depois da compra?</summary><p>Você recebe um e-mail de confirmação e entra em um grupo do WhatsApp, onde serão enviados os links das aulas.</p></details>
+            <details><summary>Preciso já saber Libras?</summary><p>Não. O curso foi pensado para quem está começando e quer dar os primeiros passos com tranquilidade.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-title">
+        <div class="shell final-inner"><h2 id="final-title">Aprender Libras é abrir espaço para mais encontros.</h2><a class="button button-primary" href="https://ev.braip.com/checkout/plaeeyqx/cher4078" target="_blank" rel="noopener">Quero começar agora <span aria-hidden="true">→</span></a></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner"><div><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 29c-1.6-3.8-8.8-5.1-10.5-10.8-.8-2.8.7-5.1 2.7-4.8 1.4.2 2.2 1.4 2.8 2.8V7.7c0-1 .7-1.8 1.6-1.8s1.5.7 1.5 1.7v5.3-8.2c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v8.2V6c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v7.4V8.2c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v9.4c0 4.5-2.7 8.3-7.1 11.4Z" fill="currentColor"/><path d="M16.1 21.9c-2.1-3.1-5.3-2.2-5.7-.1-.3 1.8 1.4 3.7 5.7 5.1 4.3-1.4 6-3.3 5.7-5.1-.4-2.1-3.6-3-5.7.1Z" fill="#f54b4b"/></svg></span><span class="brand-name">LIBRANDO</span></a><p class="footer-copy">Curso Intensivo de Libras para aprender, praticar e se conectar com mais inclusão.</p><p class="credit">Vídeo de apoio: Pixabay, usado sob a Pixabay Content License.</p></div><div class="footer-links"><a href="#sobre">Sobre o curso</a><a href="#como-funciona">Como funciona</a><a href="https://instagram.com/librandoapp" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5537998275062" target="_blank" rel="noopener">WhatsApp</a></div></div>
+    </footer>
+
+    <script>
+      (() => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+        const wideEnough = window.matchMedia('(min-width: 761px)').matches;
+        const video = document.getElementById('heroVideo');
+        if (video && !reduceMotion && !saveData && wideEnough) {
+          const source = document.createElement('source');
+          source.src = 'https://cdn.pixabay.com/video/2020/12/04/58301-488224759_large.mp4';
+          source.type = 'video/mp4';
+          video.appendChild(source);
+          video.load();
+          video.play().catch(() => {});
+        }
+
+        const revealItems = document.querySelectorAll('[data-reveal]');
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } });
+          }, { threshold: .12, rootMargin: '0px 0px -30px' });
+          revealItems.forEach(item => observer.observe(item));
+        } else revealItems.forEach(item => item.classList.add('is-visible'));
+
+        const progress = document.getElementById('progressBar');
+        const updateProgress = () => { const max = document.documentElement.scrollHeight - window.innerHeight; progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`; };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      })();
+    </script>
+  </body>
+</html>
